@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXTR Documentation | Trust Layer for EVM Ecosystem</title>
+    <meta name="description" content="AXTR is a Behavioral Trust Layer and Anti-Sybil system for the EVM ecosystem. Technical documentation and architectural overview.">
+    
+    <!-- OpenGraph -->
+    <meta property="og:title" content="AXTR Documentation">
+    <meta property="og:description" content="Behavioral Trust Layer for EVM Ecosystems">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://docs.axtr.io">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <div class="mobile-header-content">
+            <img src="assets/logo.svg" alt="AXTR Logo" class="mobile-logo">
+            <button id="menu-toggle" aria-label="Toggle Menu">
+                <span class="burger-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="logo-container">
+                <img src="assets/logo.svg" alt="AXTR Logo" class="logo">
+                <span class="logo-text">AXTR</span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-chapter" data-chapter="intro">
+                    <a href="#intro" class="nav-link">Introduction</a>
+                </li>
+                <li class="nav-chapter" data-chapter="1">
+                    <button class="chapter-toggle">Chapter 1: Trust Crisis</button>
+                    <ul class="sub-nav">
+                        <li><a href="#ch1-1" class="nav-link">1.1 Why Wallet Balance...</a></li>
+                        <li><a href="#ch1-2" class="nav-link">1.2 Anatomy of Sybil Attacks</a></li>
+                    </ul>
+                </li>
+                <li class="nav-chapter" data-chapter="2">
+                    <button class="chapter-toggle">Chapter 2: Architecture</button>
+                    <ul class="sub-nav">
+                        <li><a href="#ch2-1" class="nav-link">2.1 Asynchronous Pipeline</a></li>
+                        <li><a href="#ch2-2" class="nav-link">2.2 Two-Tier Database Model</a></li>
+                        <li><a href="#ch2-3" class="nav-link">2.3 Scoring Engine</a></li>
+                    </ul>
+                </li>
+                <li class="nav-chapter" data-chapter="3">
+                    <button class="chapter-toggle">Chapter 3: Data Ingestion Layer</button>
+                    <ul class="sub-nav">
+                        <li><a href="#ch3-1" class="nav-link">3.1 Hybrid Data Collection</a></li>
+                        <li><a href="#ch3-2" class="nav-link">3.2 Filtering & Idempotency</a></li>
+                    </ul>
+                </li>
+                <li class="nav-chapter" data-chapter="4">
+                    <button class="chapter-toggle">Chapter 4: Detection Engines</button>
+                    <ul class="sub-nav">
+                        <li><a href="#ch4-1" class="nav-link">4.1 Timing Engine</a></li>
+                        <li><a href="#ch4-2" class="nav-link">4.2 Behavior Engine</a></li>
+                        <li><a href="#ch4-3" class="nav-link">4.3 Graph Engine</a></li>
+                        <li><a href="#ch4-4" class="nav-link">4.4 Economic Engine</a></li>
+                    </ul>
+                </li>
+                <li class="nav-chapter" data-chapter="5">
+                    <button class="chapter-toggle">Chapter 5: Score Aggregation</button>
+                    <ul class="sub-nav">
+                        <li><a href="#ch5-1" class="nav-link">5.1 Hybrid Model</a></li>
+                        <li><a href="#ch5-2" class="nav-link">5.2 Signal Fusion Formula</a></li>
+                    </ul>
+                </li>
+                <li class="nav-chapter" data-chapter="6">
+                    <button class="chapter-toggle">Chapter 6: Cross-chain ID</button>
+                    <ul class="sub-nav">
+                        <li><a href="#ch6-1" class="nav-link">6.1 Bridge Correlation</a></li>
+                        <li><a href="#ch6-2" class="nav-link">6.2 Shared Timing</a></li>
+                        <li><a href="#ch6-3" class="nav-link">6.3 Behavioral Clustering</a></li>
+                    </ul>
+                </li>
+                <li class="nav-chapter" data-chapter="7">
+                    <button class="chapter-toggle">Chapter 7: Mainnet vs Testnet</button>
+                    <ul class="sub-nav">
+                        <li><a href="#ch7-1" class="nav-link">7.1 Mainnet Priorities</a></li>
+                        <li><a href="#ch7-2" class="nav-link">7.2 Testnet Priorities</a></li>
+                    </ul>
+                </li>
+                <li class="nav-chapter" data-chapter="8">
+                    <button class="chapter-toggle">Chapter 8: Adversarial Resistance</button>
+                    <ul class="sub-nav">
+                        <li><a href="#ch8-1" class="nav-link">8.1 Adaptive Retraining</a></li>
+                        <li><a href="#ch8-2" class="nav-link">8.2 Signal Blending</a></li>
+                        <li><a href="#ch8-3" class="nav-link">8.3 Entropy Weighting</a></li>
+                        <li><a href="#ch8-4" class="nav-link">8.4 Model Poisoning</a></li>
+                    </ul>
+                </li>
+                <li class="nav-chapter" data-chapter="9">
+                    <button class="chapter-toggle">Chapter 9: Database & API</button>
+                    <ul class="sub-nav">
+                        <li><a href="#ch9-1" class="nav-link">9.1 UserVerified Model</a></li>
+                        <li><a href="#ch9-2" class="nav-link">9.2 API Endpoints</a></li>
+                    </ul>
+                </li>
+                <li class="nav-chapter" data-chapter="10">
+                    <a href="#ch10" class="nav-link">Chapter 10: System Limitations</a>
+                </li>
+                <li class="nav-chapter" data-chapter="11">
+                    <a href="#ch11" class="nav-link">Chapter 11: Roadmap</a>
+                </li>
+                <li class="nav-chapter" data-chapter="vision">
+                    <a href="#vision" class="nav-link">Final Vision</a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="content-container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <img src="assets/logo.svg" alt="AXTR" class="hero-logo">
+                <h1 class="hero-title">AXTR</h1>
+                <p class="hero-tagline">Behavioral Trust Layer for EVM Ecosystems</p>
+                <p class="hero-description">
+                    Technical documentation and architectural overview. <br>
+                    <strong>Version 2.0 | EVM Edition</strong>
+                </p>
+            </section>
+
+            <!-- Introduction -->
+            <section id="intro" class="doc-section doc-subsection">
+                <h2>Introduction. Why do we need AXTR?</h2>
+                <p>
+                    Modern blockchain ecosystems face a problem that is difficult to solve using traditional methods: how to distinguish a real user from an automated bot? Airdrops are given to farmers. DAO votes are manipulated. Loyalty programs are exploited by industrial wallet factories.
+                </p>
+                <p>
+                    AXTR is an infrastructure trust layer for EVM ecosystems. The system analyzes not what is in the wallet, but how the wallet behaves on-chain. Behavior is a fingerprint. Automation leaves statistical traces, even when it tries to mimic humans.
+                </p>
+                
+                <h3>Core Principle of AXTR</h3>
+                <blockquote>
+                    Trust is not the size of the balance. Trust is behavioral entropy. <br>
+                    A real user is inconsistent: they pay gas during peak loads, cancel transactions, impulsively interact with new protocols. A bot does not do this.
+                </blockquote>
+
+                <h3>Who is this document for</h3>
+                <ul class="content-list">
+                    <li><strong>Protocol and dApp teams</strong> — integrating AXTR into the user verification process</li>
+                    <li><strong>Developers and infrastructure engineers</strong> — architecture, algorithms, implementation details</li>
+                    <li><strong>Investors and partners</strong> — technology, market, long-term vision</li>
+                    <li><strong>Security researchers and auditors</strong> — methodology, accuracy, adversarial resistance</li>
+                </ul>
+            </section>
+
+            <!-- Chapter 1 -->
+            <section id="ch1" class="doc-section">
+                <h2>Chapter 1. The Crisis of Trust in EVM Ecosystems</h2>
+                
+                <div id="ch1-1" class="doc-subsection">
+                    <h3>1.1 Why Wallet Balance is No Longer a Metric</h3>
+                    <p>
+                        In the early years of Ethereum, a large balance was automatically perceived as a sign of legitimacy. This logic worked when creating thousands of wallets was technically difficult and economically unviable.
+                    </p>
+                    <p>
+                        Today, everything is different. Industrial Sybil farms distribute capital across thousands of addresses using automated frameworks, smart contract factories, and mass wallet generation tools. A single operator can simulate an entire community while maintaining a minimal volume of assets on each individual address.
+                    </p>
+                    <p>
+                        Most modern anti-Sybil systems still rely on static metrics: wallet age, token and NFT volume, TVL, voting history. All these metrics can be artificially reproduced.
+                    </p>
+                    <blockquote>
+                        <strong>AXTR Philosophy</strong><br>
+                        A wallet is a behavioral footprint, not an asset vault. <br>
+                        Human activity contains inconsistency, pauses, emotional decisions, irregular gas patterns, and imperfect timings. <br>
+                        Automation leaves statistical symmetry. AXTR analyzes the 'transaction handwriting'.
+                    </blockquote>
+                </div>
+
+                <div id="ch1-2" class="doc-subsection">
+                    <h3>1.2 Anatomy of Sybil Attacks in EVM</h3>
+                    <p><strong>Level 1 — Script Farmers</strong><br>
+                    Basic automation with minimal technical investments: cyclic wallet usage, faucet farming, repetitive bridge operations, simple swap loops. Quickly detected through graph link analysis and repetitive transaction structures.</p>
+                    
+                    <p><strong>Level 2 — Industrial Wallet Farms</strong><br>
+                    Advanced operators use browser profile managers, proxy rotation, wallet orchestration software, AI-generated delays, and gas parameter randomization. However, even advanced automation is optimized for efficiency — and this is its Achilles' heel.</p>
+                    
+                    <p><strong>Level 3 — Adaptive Automation</strong><br>
+                    The most complex level — systems that mimic humans. Randomized delays, random interactions with irrelevant protocols. But the code still operates within predictable statistical boundaries. AXTR does not look for signs of a bot, but for the absence of human chaos.</p>
+                </div>
+            </section>
+
+            <!-- Chapter 2 -->
+            <section id="ch2" class="doc-section">
+                <h2>Chapter 2. Architecture and Data Processing Pipeline</h2>
+                
+                <div id="ch2-1" class="doc-subsection">
+                    <h3>2.1 Asynchronous Pipeline</h3>
+                    <p>
+                        AXTR is built as a high-performance asynchronous system in Python 3.11 using asyncio. Wallets are inserted into <code>asyncio.Queue</code> buffers in batches — workers asynchronously fetch tasks, preventing RAM overload during large-scale scans.
+                    </p>
+                    <p>
+                        Parallel workers hide RPC latency: while one worker waits for trace data from an archive node, others continue to process lighter wallets. Failed parsing operations are isolated and logged without interrupting the entire pipeline.
+                    </p>
+                </div>
+
+                <div id="ch2-2" class="doc-subsection">
+                    <h3>2.2 Two-Tier Database Model</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Purpose and Content</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>RawDB</strong> — RAM</td>
+                                <td>Raw transactions, event logs, internal calls, bridge events, swap traces. Transactions are marked <code>processed=false</code> until features are extracted.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ClearDB</strong> — Analytical Layer</td>
+                                <td>Compressed behavioral profiles: sponsors, gas fingerprints, risk markers, cluster IDs, behavioral embeddings, score evolution history.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="ch2-3" class="doc-subsection">
+                    <h3>2.3 Scoring Engine and Confidence Layer</h3>
+                    <p>
+                        The Scoring Engine orchestrates four independent subsystems. The model is updated incrementally using a decay formula:
+                    </p>
+                    <div class="formula-block">
+                        new_score = old_score × 0.8 + current_signal × 0.2
+                    </div>
+                    <p>
+                        This prevents a situation where a single isolated event permanently ruins a legitimate user's profile.
+                    </p>
+                    <p>
+                        The most crucial component is the <strong>Confidence Layer</strong> — a separate layer that separates suspicion from certainty. A score without a confidence metric is useless: a wallet with 10 transactions and a wallet with 10,000 transactions cannot carry the same weight in the final decision.
+                    </p>
+                    <blockquote>
+                        <strong>Confidence Layer Principle</strong><br>
+                        AXTR separates suspicion from certainty. <br>
+                        A new wallet requires time to accumulate evidence. Confidence grows with data volume and signal consistency across engines. A high score with low confidence is not a final verdict.
+                    </blockquote>
+                </div>
+            </section>
+
+            <!-- Chapter 3 -->
+            <section id="ch3" class="doc-section">
+                <h2>Chapter 3. Data Ingestion Layer</h2>
+                
+                <div id="ch3-1" class="doc-subsection">
+                    <h3>3.1 Hybrid Data Collection</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Provider / Source</th>
+                                <th>Data Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Alchemy / Infura / QuickNode</td>
+                                <td>Transactions, receipts, event logs</td>
+                            </tr>
+                            <tr>
+                                <td>Blocknative</td>
+                                <td>Mempool data, gas oracle</td>
+                            </tr>
+                            <tr>
+                                <td>Archive Nodes</td>
+                                <td>Historical traces, internal calls</td>
+                            </tr>
+                            <tr>
+                                <td>Native RPC</td>
+                                <td>Direct JSON-RPC requests</td>
+                            </tr>
+                            <tr>
+                                <td>Alchemy NFT API / Reservoir</td>
+                                <td>NFT transfers and metadata</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        If premium APIs are unavailable or exceed limits, the system automatically falls back to secondary sources: standard JSON-RPC, archive node trace APIs, indexed log extraction. This ensures historical data continuity.
+                    </p>
+                </div>
+
+                <div id="ch3-2" class="doc-subsection">
+                    <h3>3.2 Filtering and Idempotency</h3>
+                    <p>
+                        Transactions are indexed by a unique hash — duplicate ingestion attempts are automatically rejected. AXTR targets only relevant ecosystems: DEX protocols, lending protocols, cross-chain bridges, staking systems, governance contracts, NFT marketplaces.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Chapter 4 -->
+            <section id="ch4" class="doc-section">
+                <h2>Chapter 4. Four Detection Engines</h2>
+                <p>
+                    The heart of AXTR is four specialized engines, each analyzing a separate dimension of wallet behavior. Engine independence ensures resilience: no single engine issues the final verdict alone. The decision is based on an aggregate of signals.
+                </p>
+
+                <div id="ch4-1" class="doc-subsection">
+                    <h3>4.1 Timing Engine — Time Analysis</h3>
+                    <p>
+                        The Timing Engine examines the rhythm and temporal distribution of a wallet's actions. Key observation: even randomized bots eventually form measurable statistical distributions.
+                    </p>
+                    <blockquote>
+                        <strong>Signal Formulation</strong><br>
+                        Sustained sub-second interaction patterns across heterogeneous actions strongly correlate with automation.
+                    </blockquote>
+                    <p>
+                        This is fundamentally important: it's not the mere fact of fast transactions that is analyzed, but their consistency and heterogeneity. Bundlers, smart accounts, and copy trading create fast but structurally homogeneous patterns — this is taken into account.
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Signal</th>
+                                <th>Risk Score Contribution</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Low variance in time intervals</td>
+                                <td>+40 points</td>
+                            </tr>
+                            <tr>
+                                <td>Sustained burst activity in heterogeneous actions</td>
+                                <td>+20 points</td>
+                            </tr>
+                            <tr>
+                                <td>Repetitive execution windows</td>
+                                <td>+15 points</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="ch4-2" class="doc-subsection">
+                    <h3>4.2 Behavior Engine — Behavioral Patterns</h3>
+                    <p>The Behavior Engine looks for technical fingerprints in transaction structures.</p>
+                    
+                    <p><strong>Gas Fingerprints</strong><br>
+                    EVM bots often use hardcoded gas limits, fixed priority fee logic, and repetitive calldata structures. If hundreds of wallets consistently use identical gas configurations in unrelated blocks, they likely belong to the same automated stack.</p>
+                    
+                    <p><strong>Monotony of Contract Interactions</strong><br>
+                    Humans naturally diversify their behavior. Bots often interact with one protocol, one farming route, one bridge — around the clock, without exceptions. Such monotony is a strong indicator of automation.</p>
+                </div>
+
+                <div id="ch4-3" class="doc-subsection">
+                    <h3>4.3 Graph Engine — Relationship Analysis</h3>
+                    <p>The Graph Engine analyzes the origin of wallets and their interconnections — the most powerful tool for detecting industrial farms.</p>
+                    
+                    <p><strong>Detecting Root Funders</strong><br>
+                    Using a multi-level BFS traversal, AXTR tracks the initial ETH funding, bridge origins, exchange withdrawals, common deployers, and relayers. If hundreds of wallets trace back to identical funding routes, the system identifies a cluster.</p>
+                    
+                    <blockquote>
+                        <strong>Clustering Rule</strong><br>
+                        Cluster size > 10 wallets → increased suspicion level. <br>
+                        The system automatically flags all wallets in the cluster and looks for additional confirming signals from other engines.
+                    </blockquote>
+                </div>
+
+                <div id="ch4-4" class="doc-subsection">
+                    <h3>4.4 Economic Engine — Economic Analysis</h3>
+                    <p>The Economic Engine searches for unnatural homogeneity in economic outcomes. Bots optimize profitability. Humans behave emotionally.</p>
+                    
+                    <blockquote>
+                        <strong>Important Limitation of the Economic Engine</strong><br>
+                        The Economic Engine alone never produces a final verdict. <br>
+                        In the EVM ecosystem, there are MEV users, power users, arbitrage traders, professional farmers, and DAO operators who genuinely behave 'too efficiently'. High efficiency alone is not proof of automation — only when combined with signals from other engines.
+                    </blockquote>
+                    
+                    <p><strong>Homogeneity of Losses</strong><br>
+                    If wallets regularly close positions with identical losses or identical ROI structures, the probability of joint automation increases. Real users make different mistakes at different times.</p>
+                    
+                    <p><strong>Gas Optimization Analysis</strong><br>
+                    Bots aggressively minimize slippage, failed swaps, and bridge costs. Overly high systemic efficiency coupled with other signals is an anomaly.</p>
+                </div>
+            </section>
+
+            <!-- Chapter 5 -->
+            <section id="ch5" class="doc-section">
+                <h2>Chapter 5. Final Score Aggregation</h2>
+                
+                <div id="ch5-1" class="doc-subsection">
+                    <h3>5.1 Hybrid Model: Rules + Probabilities</h3>
+                    <p>
+                        AXTR is not a purely heuristic system. The architecture is built on a hybrid approach, combining rule-based detection with probabilistic behavior modeling and graph intelligence.
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Approach</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Timing Engine</td>
+                                <td>Statistical comparison against behavioral distributions</td>
+                            </tr>
+                            <tr>
+                                <td>Behavior Engine</td>
+                                <td>Rule-based detection + calldata pattern matching</td>
+                            </tr>
+                            <tr>
+                                <td>Graph Engine</td>
+                                <td>Graph intelligence + BFS clustering</td>
+                            </tr>
+                            <tr>
+                                <td>Economic Engine</td>
+                                <td>Probabilistic analysis of ROI distributions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        This separation allows the system to be explainable (rule-based component) and adaptive (probabilistic component) simultaneously.
+                    </p>
+                </div>
+
+                <div id="ch5-2" class="doc-subsection">
+                    <h3>5.2 Signal Fusion Formula</h3>
+                    <div class="formula-block">
+                        Total_Score = (T + B + G + E) × Confidence_Multiplier
+                    </div>
+                    <ul class="content-list">
+                        <li><strong>T</strong> — Timing Engine contribution</li>
+                        <li><strong>B</strong> — Behavior Engine contribution</li>
+                        <li><strong>G</strong> — Graph Engine contribution</li>
+                        <li><strong>E</strong> — Economic Engine contribution</li>
+                    </ul>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Condition</th>
+                                <th>Multiplier</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Technical synchronization: Timing + Behavior anomalies</td>
+                                <td>× 1.2</td>
+                            </tr>
+                            <tr>
+                                <td>Graph Engine cluster confirmation</td>
+                                <td>× 1.5</td>
+                            </tr>
+                            <tr>
+                                <td>All four engines provide consistent signals</td>
+                                <td>× 1.5 + 1.2 (stacking)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Chapter 6 -->
+            <section id="ch6" class="doc-section">
+                <h2>Chapter 6. Cross-chain Identification</h2>
+                <p>
+                    Modern Sybil operators actively use bridges to cover their tracks: activity is distributed across multiple chains, making detection difficult when analyzing each chain in isolation. AXTR solves this problem through cross-chain correlation of behavioral patterns.
+                </p>
+
+                <div id="ch6-1" class="doc-subsection">
+                    <h3>6.1 Bridge Correlation</h3>
+                    <p>
+                        When a wallet moves assets across a bridge, AXTR tracks not only the transaction fact but also the bridge activity pattern: from which addresses, at what time, on which chains, and with what regularity. Identical bridge routes among hundreds of seemingly unrelated wallets is a strong cluster signal.
+                    </p>
+                </div>
+
+                <div id="ch6-2" class="doc-subsection">
+                    <h3>6.2 Shared Timing Across Chains</h3>
+                    <p>
+                        One of the most accurate cross-chain signals is activity synchronization between chains. If a group of wallets starts activity on Ethereum Sepolia and Base Sepolia in overlapping time windows, it indicates orchestration from a single command center, even if the addresses are not directly linked.
+                    </p>
+                </div>
+
+                <div id="ch6-3" class="doc-subsection">
+                    <h3>6.3 Cross-chain Behavioral Clustering</h3>
+                    <p>
+                        AXTR builds wallet behavioral vectors independently for each chain, and then compares them across chains. Wallets with high cosine similarity in their behavioral vectors across different chains are highly likely controlled by the same actor, even if there are no direct on-chain links between them.
+                    </p>
+                    <blockquote>
+                        <strong>AXTR Cross-chain Principle</strong><br>
+                        One actor does not change their handwriting when switching chains. <br>
+                        Gas strategy, timing, interaction order, bridge routes — all these manifest consistently across all chains used by the operator.
+                    </blockquote>
+                </div>
+            </section>
+
+            <!-- Chapter 7 -->
+            <section id="ch7" class="doc-section">
+                <h2>Chapter 7. Mainnet vs Testnet — Different Analysis Logic</h2>
+                
+                <div id="ch7-1" class="doc-subsection">
+                    <h3>7.1 Mainnet Priorities</h3>
+                    <p>
+                        In a mainnet environment, economic behavior has the highest analytical value: real assets and real financial consequences create genuine behavioral signals. Mainnet analysis focuses on economic behavior and risk-taking, trading psychology patterns, and gas limit decisions under real load conditions.
+                    </p>
+                </div>
+
+                <div id="ch7-2" class="doc-subsection">
+                    <h3>7.2 Testnet Priorities</h3>
+                    <p>
+                        Testnet environments disable economic analysis — test assets are free. Instead, the system prioritizes transaction timing, wallet orchestration, interaction symmetry, gas fingerprints, and cross-wallet synchronization.
+                    </p>
+                    <div class="code-block-container">
+                        <div class="code-header">
+                            <span>Supported Testnets</span>
+                        </div>
+                        <pre><code>Ethereum Sepolia  |  Base Sepolia  |  Arbitrum Sepolia  |  Optimism Sepolia</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 8 -->
+            <section id="ch8" class="doc-section">
+                <h2>Chapter 8. Adversarial Resistance</h2>
+                <p>
+                    Any detection system faces the question: what happens when attackers learn how it works? AXTR is designed with adversarial conditions in mind from day one.
+                </p>
+
+                <div id="ch8-1" class="doc-subsection">
+                    <h3>8.1 Adaptive Retraining</h3>
+                    <p>
+                        AXTR algorithms are continuously updated on new data, rather than in infrequent releases. Testnet seasons are specifically designed to deploy adaptive bots and behavioral mimicry systems — this creates a continuous cycle of adversarial training.
+                    </p>
+                </div>
+
+                <div id="ch8-2" class="doc-subsection">
+                    <h3>8.2 Signal Blending — Protection Against Single-Point Heuristics</h3>
+                    <p>
+                        The system intentionally avoids reliance on a single dominant signal. If an attacker optimizes one engine (e.g., making timing perfectly random), the other three engines continue to operate independently. Successfully bypassing the system requires simultaneously mimicking human behavior across all four dimensions — a computationally complex and economically unviable task.
+                    </p>
+                </div>
+
+                <div id="ch8-3" class="doc-subsection">
+                    <h3>8.3 Behavioral Entropy Weighting</h3>
+                    <p>
+                        The more unpredictable a wallet's behavior, the higher its behavioral entropy. AXTR explicitly weighs entropy when calculating confidence: high-entropy behavior is a strong signal of legitimacy, while low-entropy patterns, regardless of their external appearance, point to automation.
+                    </p>
+                </div>
+
+                <div id="ch8-4" class="doc-subsection">
+                    <h3>8.4 Protection against Model Poisoning</h3>
+                    <p>
+                        Attempts to intentionally 'teach' the system to accept bots as humans by gradually injecting fictitious activity are detected through anomalous distributions in long-term time series. The Graph Engine additionally tracks patterns of synchronous score 'improvement' within clusters — this in itself is an anomaly.
+                    </p>
+                    <blockquote>
+                        <strong>Adversarial Resistance Principle</strong><br>
+                        The system cannot be 'trained to be fooled' by imitating a single dimension. <br>
+                        Human imitation requires unpredictability across all dimensions simultaneously. <br>
+                        This is exactly what makes it computationally and economically unviable for attackers.
+                    </blockquote>
+                </div>
+            </section>
+
+            <!-- Chapter 9 -->
+            <section id="ch9" class="doc-section">
+                <h2>Chapter 9. Verified Wallet Database & API</h2>
+                
+                <div id="ch9-1" class="doc-subsection">
+                    <h3>9.1 UserVerified Model</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Profile Field</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>first_seen / last_seen</td>
+                                <td>Timestamps of first and last activity</td>
+                            </tr>
+                            <tr>
+                                <td>Trust Score</td>
+                                <td>Current dynamic trust score (0–100)</td>
+                            </tr>
+                            <tr>
+                                <td>Confidence</td>
+                                <td>Confidence level in the score (depends on data volume)</td>
+                            </tr>
+                            <tr>
+                                <td>Risk Labels</td>
+                                <td>Set of specific risk markers</td>
+                            </tr>
+                            <tr>
+                                <td>Cluster IDs</td>
+                                <td>Affiliation with identified clusters</td>
+                            </tr>
+                            <tr>
+                                <td>Protocol Affinity</td>
+                                <td>Interaction patterns with protocols</td>
+                            </tr>
+                            <tr>
+                                <td>Sponsor Relationships</td>
+                                <td>Funding history and associated addresses</td>
+                            </tr>
+                            <tr>
+                                <td>Cross-chain Vectors</td>
+                                <td>Behavioral vectors for each chain separately</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="ch9-2" class="doc-subsection">
+                    <h3>9.2 API Endpoints</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>GET /wallet/{address}</code></td>
+                                <td>Trust Score, Confidence, Risk Labels, clustering status</td>
+                            </tr>
+                            <tr>
+                                <td><code>POST /batch</code></td>
+                                <td>Asynchronous processing of large wallet lists</td>
+                            </tr>
+                            <tr>
+                                <td><code>GET /explain/{address}</code></td>
+                                <td>Full breakdown: detection logic, gas analysis, engine contributions</td>
+                            </tr>
+                            <tr>
+                                <td><code>GET /cluster/{id}</code></td>
+                                <td>Full cluster graph with evidence base</td>
+                            </tr>
+                            <tr>
+                                <td><code>GET /crosschain/{address}</code></td>
+                                <td>Cross-chain behavioral correlation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Chapter 10 -->
+            <section id="ch10" class="doc-section doc-subsection">
+                <h2>Chapter 10. System Limitations</h2>
+                <p>
+                    Transparency regarding limitations is a sign of a mature infrastructure project. AXTR is a probabilistic, not deterministic, system. Understanding its boundaries is essential for proper integration.
+                </p>
+                
+                <h3>Key Limitations of AXTR</h3>
+                <ol class="content-list">
+                    <li><strong>New wallets require time to accumulate evidence.</strong> Confidence will be low until a sufficient volume of data is accumulated.</li>
+                    <li><strong>Privacy-preserving wallets reduce pattern visibility.</strong> Mixers, privacy chains, and zero-knowledge tools limit the signal.</li>
+                    <li><strong>Highly adaptive actors can temporarily evade detection.</strong> Long-term maintenance of full imitation across all dimensions is economically unfeasible, but short-term evasion is possible.</li>
+                    <li><strong>Scoring is probabilistic, not deterministic.</strong> A high risk score is a signal for additional verification, not a final verdict.</li>
+                    <li><strong>MEV users and power users can generate false signals.</strong> This is why the Economic Engine never operates in isolation.</li>
+                </ol>
+                <p>
+                    Acknowledging these limitations is part of our methodology. The system continues to learn, and accuracy improves with each data accumulation season.
+                </p>
+            </section>
+
+            <!-- Chapter 11 -->
+            <section id="ch11" class="doc-section doc-subsection">
+                <h2>Chapter 11. Roadmap</h2>
+                
+                <h3>Phase 1 — Infinite Testnet</h3>
+                <ul class="content-list">
+                    <li>Metrics collection and algorithm training on real testnet data</li>
+                    <li>Reduction of false positives</li>
+                    <li>Pipeline stress-testing and multi-chain data ingestion</li>
+                    <li>Basic implementation of cross-chain correlation</li>
+                </ul>
+
+                <h3>Phase 2 — Public Testnet Seasons</h3>
+                <p>
+                    Public seasons attract real users while creating controlled environments for adversarial training. The team deploys adaptive bots, AI-driven wallet farms, and cross-chain Sybil simulations. The goal is a continuous learning cycle under real attack conditions.
+                </p>
+
+                <h3>Phase 3 — Mainnet Launch</h3>
+                <p>
+                    AXTR becomes the infrastructure trust layer for the entire EVM ecosystem. Public API with integration SDKs, webhook notifications for score changes, historical analytical dashboards.
+                </p>
+            </section>
+
+            <!-- Final Vision -->
+            <section id="vision" class="doc-section doc-subsection">
+                <h2>Final Vision</h2>
+                <p>
+                    The long-term goal of AXTR is not just Sybil detection. <br>
+                    <strong>The goal is to build a universal behavioral trust layer for the entire EVM ecosystem.</strong>
+                </p>
+
+                <h3>AXTR Mission</h3>
+                <p>
+                    In the future, a wallet's reputation should matter more than its balance.<br>
+                    Behavior is identity. Transaction history is character. AXTR builds the infrastructure that makes this statement measurable and verifiable.
+                </p>
+                <ul class="content-list">
+                    <li>Airdrop quality is determined by behavioral patterns, not 30-day activity</li>
+                    <li>Governance is protected from industrial manipulation from day one</li>
+                    <li>Incentive programs reach real users, not bots</li>
+                    <li>Protocols can trust their users because trust is measurable</li>
+                </ul>
+
+                <blockquote>
+                    <strong>AXTR — Trust is behavioral, not financial.</strong>
+                </blockquote>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-left">
+                    <span class="footer-logo">AXTR</span>
+                    <span class="footer-version">v2.0 | EVM Edition</span>
+                </div>
+                <div class="footer-links">
+                    <a href="https://github.com/axtrproject" target="_blank">GitHub</a>
+                    <a href="https://x.com/AxtrProject" target="_blank">Twitter</a>
+                    <a href="#intro">Docs</a>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
